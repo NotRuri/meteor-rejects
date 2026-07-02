@@ -45,6 +45,15 @@ public class ExtraElytra extends Module {
             .build()
     );
 
+    private final Setting<Double> speedMax = sgGeneral.add(new DoubleSetting.Builder()
+            .name("speed-max")
+            .description("Max elytra speed in blocks per second.")
+            .defaultValue(33.5)
+            .min(0.0)
+            .sliderRange(0.0, 200.0)
+            .build()
+    );
+
     private final Setting<Boolean> heightCtrl = sgGeneral.add(new BoolSetting.Builder()
             .name("height-ctrl")
             .description("""
@@ -118,17 +127,27 @@ public class ExtraElytra extends Module {
         if (!speedCtrl.get())
             return;
 
-        double accelleration = speedAcceleration.get();
+        double acceleration = speedAcceleration.get();
         float yaw = (float) Math.toRadians(mc.player.getYRot());
-        Vec3 forward = new Vec3(-Mth.sin(yaw) * accelleration, 0,
-                Mth.cos(yaw) * accelleration);
+        Vec3 forward = new Vec3(-Mth.sin(yaw) * acceleration, 0,
+                Mth.cos(yaw) * acceleration);
 
-        Vec3 v = mc.player.getDeltaMovement();
+        Vec3 vel = mc.player.getDeltaMovement();
+        double maxSpeed = speedMax.get() / 20.0;
 
-        if (mc.options.keyUp.isDown())
-            mc.player.setDeltaMovement(v.add(forward));
-        else if (mc.options.keyDown.isDown())
-            mc.player.setDeltaMovement(v.subtract(forward));
+        if (mc.options.keyUp.isDown()) {
+            vel = vel.add(forward);
+        } else if (mc.options.keyDown.isDown()) {
+            vel = vel.subtract(forward);
+        }
+
+        double horizontal = Math.hypot(vel.x, vel.z);
+        if (horizontal > maxSpeed) {
+            double scale = maxSpeed / horizontal;
+            vel = new Vec3(vel.x * scale, vel.y, vel.z * scale);
+        }
+
+        mc.player.setDeltaMovement(vel);
     }
 
     private void doInstantFly() {
