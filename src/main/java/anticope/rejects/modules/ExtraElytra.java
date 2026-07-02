@@ -3,6 +3,7 @@ package anticope.rejects.modules;
 import anticope.rejects.MeteorRejectsAddon;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.BoolSetting;
+import meteordevelopment.meteorclient.settings.DoubleSetting;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
 import meteordevelopment.meteorclient.systems.modules.Module;
@@ -31,6 +32,16 @@ public class ExtraElytra extends Module {
                     (default: W and S)
                     No fireworks needed!""")
             .defaultValue(true)
+            .build()
+    );
+
+    private final Setting<Double> speedAcceleration = sgGeneral.add(new DoubleSetting.Builder()
+            .name("speed-acceleration")
+            .description("How much speed is added or removed each tick while using speed control.")
+            .defaultValue(0.05)
+            .min(0.0)
+            .sliderRange(0.0, 0.2)
+            .visible(speedCtrl::get)
             .build()
     );
 
@@ -107,9 +118,10 @@ public class ExtraElytra extends Module {
         if (!speedCtrl.get())
             return;
 
+        double accelleration = speedAcceleration.get();
         float yaw = (float) Math.toRadians(mc.player.getYRot());
-        Vec3 forward = new Vec3(-Mth.sin(yaw) * 0.05, 0,
-                Mth.cos(yaw) * 0.05);
+        Vec3 forward = new Vec3(-Mth.sin(yaw) * accelleration, 0,
+                Mth.cos(yaw) * accelleration);
 
         Vec3 v = mc.player.getDeltaMovement();
 
