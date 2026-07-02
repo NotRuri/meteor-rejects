@@ -37,8 +37,8 @@ public class ExtraElytra extends Module {
     private final Setting<Boolean> heightCtrl = sgGeneral.add(new BoolSetting.Builder()
             .name("height-ctrl")
             .description("""
-                    Control your height with the Jump and Sneak keys.
-                    (default: Spacebar and Shift)
+                    Control your height with the Jump and Sprint keys.
+                    (default: Spacebar and Ctrl)
                     No fireworks needed!""")
             .defaultValue(false)
             .build()
@@ -99,7 +99,7 @@ public class ExtraElytra extends Module {
 
         if (mc.options.keyJump.isDown())
             mc.player.setDeltaMovement(v.x, v.y + 0.08, v.z);
-        else if (mc.options.keyShift.isDown())
+        else if (mc.options.keySprint.isDown())
             mc.player.setDeltaMovement(v.x, v.y - 0.04, v.z);
     }
 
