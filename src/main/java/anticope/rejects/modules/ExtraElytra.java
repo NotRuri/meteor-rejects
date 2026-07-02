@@ -128,12 +128,10 @@ public class ExtraElytra extends Module {
             return;
 
         double acceleration = speedAcceleration.get();
-        float yaw = (float) Math.toRadians(mc.player.getYRot());
-        Vec3 forward = new Vec3(-Mth.sin(yaw) * acceleration, 0,
-                Mth.cos(yaw) * acceleration);
-
-        Vec3 vel = mc.player.getDeltaMovement();
         double maxSpeed = speedMax.get() / 20.0;
+
+        Vec3 forward = mc.player.getLookAngle().normalize().scale(acceleration);
+        Vec3 vel = mc.player.getDeltaMovement();
 
         if (mc.options.keyUp.isDown()) {
             vel = vel.add(forward);
@@ -141,9 +139,9 @@ public class ExtraElytra extends Module {
             vel = vel.subtract(forward);
         }
 
-        double horizontal = Math.hypot(vel.x, vel.z);
-        if (horizontal > maxSpeed) {
-            double scale = maxSpeed / horizontal;
+        double speed = vel.length();
+        if (speed > maxSpeed) {
+            double scale = maxSpeed / speed;
             vel = new Vec3(vel.x * scale, vel.y, vel.z * scale);
         }
 
