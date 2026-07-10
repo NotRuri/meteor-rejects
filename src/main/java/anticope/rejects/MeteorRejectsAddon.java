@@ -13,6 +13,7 @@ import meteordevelopment.meteorclient.systems.hud.Hud;
 import meteordevelopment.meteorclient.systems.hud.HudGroup;
 import meteordevelopment.meteorclient.systems.modules.Category;
 import meteordevelopment.meteorclient.systems.modules.Modules;
+import meteordevelopment.meteorclient.utils.render.DisplayItemUtils;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.world.item.Items;
 import org.slf4j.Logger;
@@ -20,7 +21,7 @@ import org.slf4j.LoggerFactory;
 
 public class MeteorRejectsAddon extends MeteorAddon {
     public static final Logger LOG = LoggerFactory.getLogger("Rejects");
-    public static final Category CATEGORY = new Category("Rejects", () -> Items.BARRIER.getDefaultInstance());
+    public static final Category CATEGORY = new Category("Rejects", () -> DisplayItemUtils.toStack(Items.BARRIER));
     public static final HudGroup HUD_GROUP = new HudGroup("Rejects");
 
     @Override
