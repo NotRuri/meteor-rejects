@@ -46,7 +46,7 @@ dependencies {
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	implementation("meteordevelopment:meteor-client:${project.minecraft_version}-SNAPSHOT")
+	implementation("meteordevelopment:meteor-client:${project.meteor_client_version}-SNAPSHOT")
 	compileOnly "meteordevelopment:baritone:${project.baritone_version}-SNAPSHOT"
 
 	// seed .locate and ore sim

@@ -159,7 +159,10 @@ public class AutoPot extends Module {
             }
         }
         if (pauseBaritone.get() && wasBaritone) {
-            BaritoneAPI.getProvider().getPrimaryBaritone().getCommandManager().execute("resume");
+            try {
+                Object cm = BaritoneAPI.getProvider().getPrimaryBaritone().getCommandManager();
+                cm.getClass().getMethod("execute", String.class).invoke(cm, "resume");
+            } catch (Exception ignored) {}
         }
     }
 
@@ -233,7 +236,10 @@ public class AutoPot extends Module {
         if (BaritoneUtils.IS_AVAILABLE) {
             if (pauseBaritone.get() && BaritoneAPI.getProvider().getPrimaryBaritone().getPathingBehavior().isPathing()) {
                 wasBaritone = true;
-                BaritoneAPI.getProvider().getPrimaryBaritone().getCommandManager().execute("pause");
+            try {
+                Object cm = BaritoneAPI.getProvider().getPrimaryBaritone().getCommandManager();
+                cm.getClass().getMethod("execute", String.class).invoke(cm, "pause");
+            } catch (Exception ignored) {}
             }
         }
     }
